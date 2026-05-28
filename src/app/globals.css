@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+:root {
+  --background: #e8f2fc;
+  --foreground: #0c2340;
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(37, 99, 235, 0.18);
+  --glass-shadow: 0 8px 32px rgba(15, 76, 129, 0.12);
+  --accent: #1d4ed8;
+  --accent-soft: #dbeafe;
+  --user-bubble: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+  --assistant-bubble: rgba(255, 255, 255, 0.85);
+  --input-bg: rgba(255, 255, 255, 0.9);
+  --muted: #64748b;
+  --critical: #dc2626;
+  --high: #ea580c;
+  --medium: #ca8a04;
+  --low: #16a34a;
+}
+
+.dark {
+  --background: #071525;
+  --foreground: #e2e8f0;
+  --glass-bg: rgba(15, 35, 62, 0.75);
+  --glass-border: rgba(96, 165, 250, 0.2);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --accent: #60a5fa;
+  --accent-soft: #1e3a5f;
+  --user-bubble: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+  --assistant-bubble: rgba(30, 58, 95, 0.9);
+  --input-bg: rgba(15, 35, 62, 0.95);
+  --muted: #94a3b8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+.hospital-bg {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(37, 99, 235, 0.25), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(14, 165, 233, 0.15), transparent),
+    var(--background);
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.chat-bubble-animate {
+  animation: bubble-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes pulse-dot {
+  0%,
+  80%,
+  100% {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.typing-dot {
+  animation: pulse-dot 1.2s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner-ring {
+  animation: spin-slow 0.8s linear infinite;
+}
+
+.markdown-body p {
+  margin: 0.35em 0;
+}
+
+.markdown-body p:first-child {
+  margin-top: 0;
+}
+
+.markdown-body p:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-body ul,
+.markdown-body ol {
+  margin: 0.35em 0;
+  padding-left: 1.25rem;
+}
+
+.markdown-body strong {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.dark .markdown-body strong {
+  color: #93c5fd;
+}
+
+.markdown-body em {
+  opacity: 0.85;
+  font-size: 0.92em;
+}
